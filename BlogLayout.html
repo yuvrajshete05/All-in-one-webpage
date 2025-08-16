@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog Layout</title>
+    <!-- Use a modern, readable font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles and Variables */
+        :root {
+            --primary-color: #2C3E50; /* Deep Blue */
+            --secondary-color: #34495E; /* Dark Slate Gray */
+            --accent-color: #3498DB; /* Bright Blue */
+            --text-light: #ECF0F1; /* Light Gray */
+            --text-dark: #2C3E50; /* Deep Blue */
+            --bg-light: #F8F9FA; /* Off-White */
+            --bg-dark: #34495E; /* Dark Slate Gray */
+            --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* This makes scrolling to the sections smoother */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* The main grid container for the entire page */
+        .grid-container {
+            display: grid;
+            gap: 20px;
+            padding: 20px;
+            min-height: 100vh;
+            grid-template-areas:
+                "navbar"
+                "content"
+                "sidebar"
+                "footer";
+        }
+
+        /* Common styles for all grid items */
+        .grid-item {
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            background-color: #fff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Specific styles for each grid area */
+        .navbar {
+            grid-area: navbar;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .navbar-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .content {
+            grid-area: content;
+        }
+
+        .content h1 {
+            color: var(--text-dark);
+            font-size: 2.2rem;
+            margin-top: 0;
+        }
+
+        .content p {
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+        }
+
+        .sidebar h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: color 0.3s ease;
+        }
+
+        .sidebar ul a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer {
+            grid-area: footer;
+            text-align: center;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Desktop Layout with CSS Grid */
+        @media (min-width: 768px) {
+            .grid-container {
+                /* Define a two-column layout for larger screens */
+                grid-template-columns: 3fr 1fr; /* Main content is 3x the width of sidebar */
+                grid-template-areas:
+                    "navbar navbar"
+                    "content sidebar"
+                    "footer footer";
+            }
+
+            .content {
+                /* Span across the content area in the grid */
+                grid-area: content;
+            }
+
+            .sidebar {
+                /* Span across the sidebar area in the grid */
+                grid-area: sidebar;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main grid container for the entire page -->
+    <div class="grid-container">
+        
+        <!-- Navigation Bar -->
+        <header class="grid-item navbar">
+            <div class="navbar-logo">My Blog</div>
+            <nav class="navbar-links">
+                <a href="#top">Home</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="about" class="grid-item content">
+            <h1>A Title for a Blog Post</h1>
+            <p><strong>Published:</strong> October 26, 2025</p>
+            <p>Welcome to the first blog post! This is the main content area where all of the articles will be displayed. You can use this space to share your thoughts, stories, or expertise with your audience. The layout is designed to be clean and easy to read, with a clear separation from the sidebar.</p>
+            <p>CSS Grid makes creating this responsive layout straightforward and efficient. By defining `grid-template-areas`, we can easily position elements and control how they adapt to different screen sizes. For smaller devices, the layout stacks vertically, ensuring a seamless mobile experience without horizontal scrolling.</p>
+            <p>This is a great starting point for a personal blog or a simple content site. You can easily add more posts, images, and other content within this container. Feel free to customize the colors and fonts to match your personal style!</p>
+        </main>
+
+        <!-- Sidebar -->
+        <aside class="grid-item sidebar">
+            <h3>Recent Posts</h3>
+            <ul>
+                <li><a href="#">Getting Started with CSS Grid</a></li>
+                <li><a href="#">Top 5 Tips for Better Writing</a></li>
+                <li><a href="#">My Journey in Web Development</a></li>
+                <li><a href="#">What I'm Reading This Month</a></li>
+            </ul>
+            <br>
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="#">Technology</a></li>
+                <li><a href="#">Lifestyle</a></li>
+                <li><a href="#">Tutorials</a></li>
+                <li><a href="#">Reviews</a></li>
+            </ul>
+        </aside>
+
+        <!-- Footer -->
+        <footer id="contact" class="grid-item footer">
+            <p>&copy; 2025 My Blog. All rights reserved.</p>
+        </footer>
+
+    </div>
+    
+    <!-- Add a target for the Home link at the very top of the body -->
+    <a name="top"></a>
+
+</body>
+</html>

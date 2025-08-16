@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Taj Mahal | Authentic Indian Cuisine</title>
+    <!-- Include Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font and new color scheme styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfdfc; /* Creamy off-white */
+            color: #222222; /* Dark charcoal */
+        }
+
+        /* Styles for an enhanced card hover effect */
+        .menu-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Styles for button animation */
+        .animated-button {
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+        .animated-button:hover {
+            transform: scale(1.03);
+            background-color: #8B0000; /* Darker red on hover */
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg p-4 rounded-b-xl">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="#home" class="text-2xl font-bold text-red-800 transition-colors duration-300 hover:text-red-900">The Taj Mahal</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-red-800 transition-colors duration-300 hover:scale-105">Home</a>
+                <a href="#about" class="text-gray-600 hover:text-red-800 transition-colors duration-300 hover:scale-105">About</a>
+                <a href="#menu" class="text-gray-600 hover:text-red-800 transition-colors duration-300 hover:scale-105">Menu</a>
+                <a href="#reservation" class="text-gray-600 hover:text-red-800 transition-colors duration-300 hover:scale-105">Reservation</a>
+                <a href="#contact" class="text-gray-600 hover:text-red-800 transition-colors duration-300 hover:scale-105">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-red-800 transition-colors duration-300">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu (initially hidden) -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2 text-center">
+            <a href="#home" class="block py-2 text-gray-600 hover:text-red-800">Home</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-red-800">About</a>
+            <a href="#menu" class="block py-2 text-gray-600 hover:text-red-800">Menu</a>
+            <a href="#reservation" class="block py-2 text-gray-600 hover:text-red-800">Reservation</a>
+            <a href="#contact" class="block py-2 text-gray-600 hover:text-red-800">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home Section (Hero) -->
+    <header id="home" class="bg-red-800 text-yellow-100 py-20 rounded-b-[40px] shadow-2xl">
+        <div class="container mx-auto text-center px-4">
+            <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">Authentic Indian Cuisine</h1>
+            <p class="mt-4 text-lg max-w-2xl mx-auto">Experience the rich and vibrant flavors of India, crafted with traditional recipes and a modern touch.</p>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8 text-red-800">Our Story</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">The Taj Mahal Bistro was founded on the passion for bringing authentic, home-cooked Indian flavors to the community. We use only the finest, fresh ingredients and a blend of traditional spices to create an unforgettable culinary journey. From fiery curries to delightful desserts, every dish tells a story.</p>
+        </div>
+    </section>
+
+    <!-- Main Content Container for Menu -->
+    <main id="menu" class="container mx-auto px-4 py-12">
+
+        <!-- Appetizers Section -->
+        <section id="appetizers-section" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-red-800">Appetizers</h2>
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Appetizer Item Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Samosa" alt="Vegetable Samosas" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Vegetable Samosa</h3>
+                    <p class="text-gray-500 mb-4">Crispy fried pastry filled with spiced potatoes and peas, served with mint and tamarind chutney.</p>
+                    <span class="text-lg font-bold text-red-800">$7.00</span>
+                </div>
+                <!-- Appetizer Item Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Pakora" alt="Onion Bhaji" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Onion Bhaji</h3>
+                    <p class="text-gray-500 mb-4">Deep-fried onion fritters in a spiced chickpea batter, a classic street food snack.</p>
+                    <span class="text-lg font-bold text-red-800">$6.50</span>
+                </div>
+                <!-- Appetizer Item Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Tandoori+Prawns" alt="Tandoori Prawns" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Tandoori Prawns</h3>
+                    <p class="text-gray-500 mb-4">Juicy prawns marinated in yogurt and spices, grilled to perfection in our tandoor.</p>
+                    <span class="text-lg font-bold text-red-800">$15.00</span>
+                </div>
+                <!-- Appetizer Item Card 4 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Chicken+Tikka" alt="Chicken Tikka" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Chicken Tikka</h3>
+                    <p class="text-gray-500 mb-4">Cubes of boneless chicken marinated in spiced yogurt and grilled to a tender char.</p>
+                    <span class="text-lg font-bold text-red-800">$14.00</span>
+                </div>
+                <!-- Appetizer Item Card 5 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Aloo+Tikki" alt="Aloo Tikki" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Aloo Tikki</h3>
+                    <p class="text-gray-500 mb-4">Spiced potato patties served with sweet and tangy chutneys.</p>
+                    <span class="text-lg font-bold text-red-800">$8.50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Course Section -->
+        <section id="main-course-section" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-red-800">Main Course</h2>
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Main Course Item Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Butter+Chicken" alt="Butter Chicken" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Butter Chicken</h3>
+                    <p class="text-gray-500 mb-4">Tender chicken pieces simmered in a rich, creamy tomato and butter gravy.</p>
+                    <span class="text-lg font-bold text-red-800">$18.00</span>
+                </div>
+                <!-- Main Course Item Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Biryani" alt="Hyderabadi Biryani" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Hyderabadi Biryani</h3>
+                    <p class="text-gray-500 mb-4">Fragrant basmati rice layered with spiced meat or vegetables, slow-cooked to perfection.</p>
+                    <span class="text-lg font-bold text-red-800">$16.50</span>
+                </div>
+                <!-- Main Course Item Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Palak+Paneer" alt="Palak Paneer" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Palak Paneer</h3>
+                    <p class="text-gray-500 mb-4">Cubes of soft paneer in a creamy, spiced spinach gravy, a vegetarian delight.</p>
+                    <span class="text-lg font-bold text-red-800">$15.50</span>
+                </div>
+                <!-- Main Course Item Card 4 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Chicken+Tikka+Masala" alt="Chicken Tikka Masala" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Chicken Tikka Masala</h3>
+                    <p class="text-gray-500 mb-4">Grilled chicken pieces in a rich, creamy, and flavorful tomato-based sauce.</p>
+                    <span class="text-lg font-bold text-red-800">$19.00</span>
+                </div>
+                <!-- Main Course Item Card 5 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Lamb+Rogan+Josh" alt="Lamb Rogan Josh" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Lamb Rogan Josh</h3>
+                    <p class="text-gray-500 mb-4">An aromatic lamb curry from Kashmir, slow-cooked with spices and yogurt.</p>
+                    <span class="text-lg font-bold text-red-800">$21.00</span>
+                </div>
+                <!-- Main Course Item Card 6 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Dal+Makhani" alt="Dal Makhani" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Dal Makhani</h3>
+                    <p class="text-gray-500 mb-4">Black lentils and kidney beans slow-cooked with butter, cream, and a blend of spices.</p>
+                    <span class="text-lg font-bold text-red-800">$13.00</span>
+                </div>
+                <!-- Main Course Item Card 7 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Chana+Masala" alt="Chana Masala" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Chana Masala</h3>
+                    <p class="text-gray-500 mb-4">A tangy and spicy chickpea curry, a staple vegetarian dish.</p>
+                    <span class="text-lg font-bold text-red-800">$12.50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desserts Section -->
+        <section id="desserts-section" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-red-800">Desserts</h2>
+            <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Dessert Item Card 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Gulab+Jamun" alt="Gulab Jamun" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Gulab Jamun</h3>
+                    <p class="text-gray-500 mb-4">Soft, deep-fried milk solids soaked in a rose-scented sugar syrup, served warm.</p>
+                    <span class="text-lg font-bold text-red-800">$8.00</span>
+                </div>
+                <!-- Dessert Item Card 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Kheer" alt="Kheer" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Kheer</h3>
+                    <p class="text-gray-500 mb-4">A traditional Indian rice pudding, slow-cooked with milk, sugar, and cardamom.</p>
+                    <span class="text-lg font-bold text-red-800">$7.50</span>
+                </div>
+                <!-- Dessert Item Card 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Mango+Lassi" alt="Mango Lassi" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Mango Lassi</h3>
+                    <p class="text-gray-500 mb-4">A creamy and refreshing yogurt-based drink blended with ripe mangoes.</p>
+                    <span class="text-lg font-bold text-red-800">$6.00</span>
+                </div>
+                 <!-- Dessert Item Card 4 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Rasgulla" alt="Rasgulla" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Rasgulla</h3>
+                    <p class="text-gray-500 mb-4">Spongy cottage cheese dumplings soaked in a light sugar syrup.</p>
+                    <span class="text-lg font-bold text-red-800">$7.00</span>
+                </div>
+                 <!-- Dessert Item Card 5 (New) -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg menu-card">
+                    <img src="https://placehold.co/400x250/fdfdfc/222222?text=Gajar+Halwa" alt="Gajar Halwa" class="w-full rounded-xl mb-4">
+                    <h3 class="text-xl font-semibold mb-2">Gajar Halwa</h3>
+                    <p class="text-gray-500 mb-4">A classic Indian carrot pudding, slow-cooked with milk, ghee, and nuts.</p>
+                    <span class="text-lg font-bold text-red-800">$9.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Specials Section (Table) -->
+        <section id="specials" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8 text-red-800">Daily Specials</h2>
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Item</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Chole Bhature</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Spicy chickpea curry served with fluffy fried bread.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$14.00</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Rogan Josh</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Aromatic lamb curry from Kashmir, cooked with spices and yogurt.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$21.00</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Thali Platter</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">A complete meal with multiple small bowls of curry, dal, rice, and bread.</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">$25.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-16 bg-red-50">
+        <div class="container mx-auto px-4 max-w-lg text-center">
+            <h2 class="text-3xl font-bold mb-4 text-red-800">Book Your Table</h2>
+            <p class="text-gray-600 mb-8">Reserve a table for a unique dining experience. We look forward to serving you!</p>
+            <form id="reservation-form" class="bg-white p-8 rounded-2xl shadow-lg space-y-4">
+                <div id="reservation-message" class="hidden text-sm p-3 rounded-lg text-center mb-4"></div>
+                <div>
+                    <label for="res-name" class="sr-only">Full Name</label>
+                    <input type="text" id="res-name" name="name" required placeholder="Full Name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                </div>
+                <div>
+                    <label for="res-email" class="sr-only">Email</label>
+                    <input type="email" id="res-email" name="email" required placeholder="Email Address" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="res-date" class="sr-only">Date</label>
+                        <input type="date" id="res-date" name="date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                    </div>
+                    <div>
+                        <label for="res-time" class="sr-only">Time</label>
+                        <input type="time" id="res-time" name="time" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                    </div>
+                </div>
+                <div>
+                    <label for="res-guests" class="sr-only">Number of Guests</label>
+                    <input type="number" id="res-guests" name="guests" required min="1" placeholder="Number of Guests" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                </div>
+                <div>
+                    <button type="submit" class="w-full px-8 py-3 bg-red-800 text-yellow-100 font-bold rounded-lg shadow-lg animated-button">
+                        Confirm Reservation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16">
+        <div class="container mx-auto px-4 max-w-lg text-center">
+            <h2 class="text-3xl font-bold mb-4 text-red-800">Get in Touch</h2>
+            <p class="text-gray-600 mb-8">Have a question? We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>
+            
+            <form id="contact-form" class="bg-white p-8 rounded-2xl shadow-lg space-y-4">
+                <div id="contact-message" class="hidden text-sm p-3 rounded-lg text-center"></div>
+                <div>
+                    <label for="contact-name" class="sr-only">Your Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Your Name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                </div>
+                <div>
+                    <label for="contact-email" class="sr-only">Your Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="Your Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800">
+                </div>
+                <div>
+                    <label for="contact-message" class="sr-only">Your Message</label>
+                    <textarea id="contact-message" name="message" rows="4" placeholder="Your Message" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-red-800 focus:border-red-800"></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="w-full px-8 py-3 bg-red-800 text-yellow-100 font-bold rounded-lg shadow-lg animated-button">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-yellow-100 text-center py-6 rounded-t-3xl">
+        <p>&copy; 2025 The Taj Mahal. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // Toggle the mobile menu on button click
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Handle reservation form submission
+            const reservationForm = document.getElementById('reservation-form');
+            const reservationMessage = document.getElementById('reservation-message');
+            reservationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                reservationMessage.textContent = 'Reservation request sent! We will contact you shortly.';
+                reservationMessage.classList.remove('hidden');
+                reservationMessage.classList.add('bg-green-100', 'text-green-800');
+                reservationForm.reset();
+            });
+
+            // Handle contact form submission
+            const contactForm = document.getElementById('contact-form');
+            const contactMessage = document.getElementById('contact-message');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                contactMessage.textContent = 'Thank you for your message! We will get back to you soon.';
+                contactMessage.classList.remove('hidden');
+                contactMessage.classList.add('bg-green-100', 'text-green-800');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>

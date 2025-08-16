@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL IN ONE WEBPAGE</title>
+    <!-- Use a modern, readable font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles for the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #c5e1a5); /* Light blue to light green */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #1f2937;
+            text-align: center;
+        }
+
+        /* Main Heading Styling */
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: #004d40; /* Dark teal color */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            letter-spacing: -1px;
+        }
+
+        /* Button Container with a more refined grid layout */
+        .button-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            gap: 1.5rem;
+            width: 90%;
+            max-width: 1200px;
+            padding: 1rem;
+        }
+        
+        /* Media query for smaller screens to ensure responsiveness */
+        @media (max-width: 768px) {
+            .button-container {
+                grid-template-columns: repeat(2, minmax(150px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .button-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Stylish Buttons */
+        .menu-button {
+            padding: 1.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: linear-gradient(45deg, #00796b, #009688); /* Teal gradient */
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Adds a subtle overlay effect on hover */
+        .menu-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .menu-button:hover::before {
+            opacity: 1;
+        }
+
+        /* More pronounced hover effect */
+        .menu-button:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            background: linear-gradient(45deg, #009688, #00796b); /* Reverse gradient on hover */
+        }
+
+        /* Styling for the custom message box */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 1000;
+            border: 1px solid #ddd;
+            display: none; /* Initially hidden */
+            transition: opacity 0.3s ease;
+            max-width: 80vw;
+        }
+
+        .message-box.visible {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message-box-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none; /* Initially hidden */
+        }
+        .message-box-overlay.visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        .close-btn {
+            background-color: #ff9800; /* Orange color */
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:hover {
+            background-color: #fb8c00; /* Darker orange on hover */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ALL IN ONE WEBPAGE</h1>
+
+    <div class="button-container">
+        <button class="menu-button" onclick="window.location.href='portfolio.html'">Personal Portfolio Page</button>
+        <button class="menu-button" onclick="window.location.href='restaurant.html'">Restaurant Menu Webpage</button>
+        <button class="menu-button" onclick="window.location.href='login.html'">Responsive Login Page</button>
+        <button class="menu-button" onclick="window.location.href='ProductLandingPage.html'">Product Landing Page</button>
+        <button class="menu-button" onclick="window.location.href='BlogLayout.html'">Blog Template Layout</button>
+        <button class="menu-button" onclick="window.location.href='RegistrationForm.html'">Registration Form with Validation</button>
+    </div>
+
+    <!-- Custom message box and its overlay -->
+    <!-- <div id="messageOverlay" class="message-box-overlay"></div>
+    <div id="messageBox" class="message-box">
+        <p id="messageContent" class="text-lg font-medium"></p>
+        <button id="closeBtn" class="close-btn">Close</button>
+    </div> -->
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.menu-button');
+            const messageBox = document.getElementById('messageBox');
+            const messageContent = document.getElementById('messageContent');
+            const closeBtn = document.getElementById('closeBtn');
+            const overlay = document.getElementById('messageOverlay');
+
+            buttons.forEach(button => {
+                // Check if the button is the portfolio button to skip its behavior
+                if (button.textContent.trim() === 'Personal Portfolio Page') {
+                    return; 
+                }
+                button.addEventListener('click', () => {
+                    const message = button.dataset.message;
+                    messageContent.textContent = message;
+                    messageBox.classList.add('visible');
+                    overlay.classList.add('visible');
+                });
+            });
+
+            closeBtn.addEventListener('click', () => {
+                messageBox.classList.remove('visible');
+                overlay.classList.remove('visible');
+            });
+
+            overlay.addEventListener('click', () => {
+                messageBox.classList.remove('visible');
+                overlay.classList.remove('visible');
+            });
+        });
+    </script>
+</body>
+</html>

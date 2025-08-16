@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Login & Sign Up</title>
+    <!-- Include Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply a subtle font and background to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+
+        /* Styles for form switching animation */
+        .form-slide-enter-active, .form-slide-leave-active {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .form-slide-enter-from, .form-slide-leave-to {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        .form-slide-leave-active {
+            position: absolute;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main card container for all content -->
+    <div id="app" class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl max-w-sm w-full relative overflow-hidden">
+        
+        <!-- Welcome/Logged-in message container -->
+        <div id="welcome-state" class="hidden absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-white z-10 transition duration-500 ease-in-out opacity-0">
+            <h1 class="text-3xl font-bold text-gray-800">Welcome!</h1>
+            <p id="welcome-username" class="text-gray-500 mt-2">You are now logged in.</p>
+            <button id="logout-button" class="mt-6 w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-red-500 hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150">Log Out</button>
+        </div>
+
+        <!-- Forms container -->
+        <div id="forms-container">
+            <!-- Login Form -->
+            <form id="login-form" action="#" method="POST" class="space-y-4">
+                <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">Welcome Back</h1>
+                <p class="text-gray-500 text-center mb-6">Sign in to your account</p>
+
+                <!-- Error message for login failure -->
+                <div id="login-error-message" class="hidden text-red-500 text-sm text-center">Invalid username or password.</div>
+                
+                <div>
+                    <label for="login-username" class="block text-sm font-medium text-gray-700 mb-1">Username or Email</label>
+                    <input type="text" id="login-username" name="username" placeholder="johndoe@example.com" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="login-password" name="password" placeholder="••••••••" class="block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                        <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-sm leading-5 cursor-pointer text-gray-500 hover:text-gray-700" onclick="togglePasswordVisibility('login-password')">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="login-remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-violet-600 border-gray-300 rounded focus:ring-violet-500">
+                        <label for="login-remember-me" class="ml-2 block text-sm text-gray-900">Remember Me</label>
+                    </div>
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-violet-600 hover:text-violet-500">Forgot Password?</a>
+                    </div>
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 transition duration-150">Sign In</button>
+                </div>
+            </form>
+
+            <!-- Sign Up Form (initially hidden) -->
+            <form id="signup-form" action="#" method="POST" class="space-y-4 absolute top-0 left-0 w-full opacity-0 pointer-events-none">
+                <h1 class="text-3xl font-bold text-gray-800 text-center mb-2">Create Account</h1>
+                <p class="text-gray-500 text-center mb-6">Get started with a free account</p>
+
+                <!-- Error message for signup failure -->
+                <div id="signup-error-message" class="hidden text-red-500 text-sm text-center">Please fill out all fields.</div>
+
+                <div>
+                    <label for="signup-username" class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                    <input type="text" id="signup-username" name="username" placeholder="JohnDoe" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                </div>
+
+                <div>
+                    <label for="signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <input type="email" id="signup-email" name="email" placeholder="johndoe@example.com" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                </div>
+
+                <div>
+                    <label for="signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div class="relative mt-1">
+                        <input type="password" id="signup-password" name="password" placeholder="••••••••" class="block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                        <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-sm leading-5 cursor-pointer text-gray-500 hover:text-gray-700" onclick="togglePasswordVisibility('signup-password')">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="signup-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" name="confirm-password" placeholder="••••••••" class="mt-1 block w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-violet-500 focus:border-violet-500 transition duration-150">
+                </div>
+
+                <div class="flex items-center">
+                    <input id="terms-checkbox" name="terms-checkbox" type="checkbox" class="h-4 w-4 text-violet-600 border-gray-300 rounded focus:ring-violet-500">
+                    <label for="terms-checkbox" class="ml-2 block text-sm text-gray-900">
+                        I agree to the <a href="#" class="font-medium text-violet-600 hover:text-violet-500">Terms and Conditions</a>
+                    </label>
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 transition duration-150">Sign Up</button>
+                </div>
+            </form>
+
+            <!-- Toggle link -->
+            <!-- <p class="mt-6 text-center text-sm text-gray-500">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-link" class="font-medium text-violet-600 hover:text-violet-500">
+                    Sign Up
+                </a>
+            </p> -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const formsContainer = document.getElementById('forms-container');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const toggleLink = document.getElementById('toggle-link');
+            const toggleText = document.getElementById('toggle-text');
+            const welcomeState = document.getElementById('welcome-state');
+            const welcomeUsername = document.getElementById('welcome-username');
+            const logoutButton = document.getElementById('logout-button');
+            const loginErrorMessage = document.getElementById('login-error-message');
+            const signupErrorMessage = document.getElementById('signup-error-message');
+            let isLoginForm = true;
+
+            // Simple user data for demonstration
+            let users = [{ username: 'testuser', email: 'test@example.com', password: 'password' }];
+
+            // Function to toggle password visibility
+            window.togglePasswordVisibility = function(id) {
+                const passwordInput = document.getElementById(id);
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                } else {
+                    passwordInput.type = 'password';
+                }
+            };
+
+            /**
+             * Checks local storage on page load to see if a user is already logged in.
+             */
+            function checkLoggedInState() {
+                if (localStorage.getItem('isLoggedIn') === 'true') {
+                    showLoggedInState(localStorage.getItem('username'));
+                } else {
+                    showFormsContainer();
+                }
+            }
+
+            /**
+             * Toggles between the login and sign-up forms.
+             * @param {Event} e - The click event.
+             */
+            function toggleForms(e) {
+                e.preventDefault();
+                isLoginForm = !isLoginForm;
+                if (isLoginForm) {
+                    // Show Login form
+                    hideForm(signupForm);
+                    showForm(loginForm);
+                    toggleText.textContent = "Don't have an account?";
+                    toggleLink.textContent = "Sign Up";
+                } else {
+                    // Show Sign Up form
+                    hideForm(loginForm);
+                    showForm(signupForm);
+                    toggleText.textContent = "Already have an account?";
+                    toggleLink.textContent = "Sign In";
+                }
+                // Hide any previous error messages
+                loginErrorMessage.classList.add('hidden');
+                signupErrorMessage.classList.add('hidden');
+            }
+
+            /**
+             * Handles the login form submission.
+             * @param {Event} e - The form submission event.
+             */
+            function handleLogin(e) {
+                e.preventDefault();
+                const usernameOrEmail = e.target.elements['login-username'].value;
+                const password = e.target.elements['login-password'].value;
+                
+                const user = users.find(u => (u.username === usernameOrEmail || u.email === usernameOrEmail) && u.password === password);
+                
+                if (user) {
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('username', user.username);
+                    showLoggedInState(user.username);
+                } else {
+                    loginErrorMessage.classList.remove('hidden');
+                }
+            }
+
+            /**
+             * Handles the sign-up form submission with validation.
+             * @param {Event} e - The form submission event.
+             */
+            function handleSignup(e) {
+                e.preventDefault();
+                const username = e.target.elements['signup-username'].value.trim();
+                const email = e.target.elements['signup-email'].value.trim();
+                const password = e.target.elements['signup-password'].value;
+                const confirmPassword = e.target.elements['signup-confirm-password'].value;
+                const termsChecked = e.target.elements['terms-checkbox'].checked;
+
+                // Basic client-side validation
+                if (!username || !email || !password || !confirmPassword) {
+                    signupErrorMessage.textContent = "Please fill out all fields.";
+                    signupErrorMessage.classList.remove('hidden');
+                    return;
+                }
+                if (password.length < 6) {
+                    signupErrorMessage.textContent = "Password must be at least 6 characters.";
+                    signupErrorMessage.classList.remove('hidden');
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    signupErrorMessage.textContent = "Passwords do not match.";
+                    signupErrorMessage.classList.remove('hidden');
+                    return;
+                }
+                if (!termsChecked) {
+                    signupErrorMessage.textContent = "You must agree to the terms and conditions.";
+                    signupErrorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // Add new user to the demo array
+                const newUser = { username, email, password };
+                users.push(newUser);
+                
+                // Simulate successful sign up
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('username', username);
+                showLoggedInState(username);
+            }
+
+            /**
+             * Handles the logout action.
+             */
+            function handleLogout() {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                showFormsContainer();
+            }
+
+            /**
+             * Hides a form element with a fade-out effect.
+             * @param {HTMLElement} form - The form element to hide.
+             */
+            function hideForm(form) {
+                form.classList.add('opacity-0', 'pointer-events-none');
+            }
+
+            /**
+             * Shows a form element with a fade-in effect.
+             * @param {HTMLElement} form - The form element to show.
+             */
+            function showForm(form) {
+                form.classList.remove('opacity-0', 'pointer-events-none');
+            }
+
+            /**
+             * Hides the forms container and shows the logged-in state.
+             * @param {string} username - The username of the logged-in user.
+             */
+            function showLoggedInState(username) {
+                formsContainer.classList.add('opacity-0');
+                setTimeout(() => {
+                    formsContainer.classList.add('hidden');
+                    welcomeState.classList.remove('hidden');
+                    welcomeUsername.textContent = `Welcome back, ${username}!`;
+                    setTimeout(() => {
+                        welcomeState.classList.add('opacity-100');
+                    }, 10);
+                }, 500);
+            }
+
+            /**
+             * Hides the logged-in state and shows the forms container.
+             */
+            function showFormsContainer() {
+                welcomeState.classList.add('opacity-0');
+                setTimeout(() => {
+                    welcomeState.classList.add('hidden');
+                    formsContainer.classList.remove('hidden');
+                    formsContainer.classList.remove('opacity-0');
+                    // Ensure the correct form is shown on transition
+                    if (isLoginForm) {
+                       showForm(loginForm);
+                       hideForm(signupForm);
+                    } else {
+                       showForm(signupForm);
+                       hideForm(loginForm);
+                    }
+                }, 500);
+            }
+
+            // Event Listeners
+            toggleLink.addEventListener('click', toggleForms);
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            logoutButton.addEventListener('click', handleLogout);
+
+            // Initial check on page load
+            checkLoggedInState();
+        });
+    </script>
+</body>
+</html>
+

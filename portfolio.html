@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuvraj Shete - Portfolio</title>
+    
+    <!-- Link to Tailwind CSS via CDN for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configure Tailwind with a custom color palette and font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#06b6d4', // Cyan
+                        'secondary': '#3b82f6', // Blue
+                        'dark-bg': '#1e3a8a', // Dark Blue
+                        'dark-card': '#1f2937', // Dark Slate
+                        'light-bg': '#e0f2fe', // Light Blue
+                        'light-card': '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            },
+            darkMode: 'class',
+        }
+    </script>
+    
+    <!-- Google Fonts for the 'Inter' typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for social and section icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Base styles and dynamic overrides for smooth transitions */
+        body {
+            background-color: #f1f5f9;
+            color: #1f2937;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero section specific styling for the gradient background */
+        .hero-bg {
+            background-image: linear-gradient(to bottom right, #06b6d4, #3b82f6);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* The main container for all content */
+        .container {
+            max-width: 1200px;
+        }
+        
+        /* Custom typing cursor effect */
+        #typing-text::after {
+            content: '|';
+            animation: blink-caret .75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: currentColor; }
+        }
+
+        /* Dark mode styles using a class on the body */
+        body.dark { 
+            background-color: #111827;
+            color: #d1d5db;
+        }
+        body.dark .bg-white { background-color: #1f2937; }
+        body.dark .text-gray-800 { color: #f9fafb; }
+        body.dark .text-gray-700 { color: #d1d5db; }
+        body.dark .text-gray-600 { color: #9ca3af; }
+        body.dark .border-gray-200 { border-color: #374151; }
+        body.dark .shadow-md { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4); }
+        body.dark .project-card { background-color: #1f2937; }
+        body.dark .contact-item { color: #f1f5f9; }
+        body.dark .form-input { 
+            background-color: #374151; 
+            border-color: #4b5563; 
+            color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Dark Mode Toggle Button -->
+    <button id="theme-toggle" class="fixed bottom-6 right-6 p-3 rounded-full bg-gray-800 text-white shadow-lg transition-transform hover:scale-110 z-[1000]">
+        <i class="fas fa-sun block dark:hidden"></i>
+        <i class="fas fa-moon hidden dark:block"></i>
+    </button>
+    
+    <!-- Mobile Menu Toggle Button -->
+    <button id="mobile-menu-button" class="md:hidden fixed top-4 right-4 z-[9999] p-2 rounded-full text-white bg-primary transition-all duration-300">
+        <i class="fa-solid fa-bars text-xl"></i>
+    </button>
+
+    <!-- Navigation Menu -->
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-[999] bg-white bg-opacity-90 backdrop-blur-sm shadow-md transition-all duration-300 dark:bg-dark-card dark:bg-opacity-90">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-primary hover:text-secondary transition-colors duration-300">Yuvraj Shete</a>
+            <div id="nav-links" class="hidden md:flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8">
+                <a href="#hero" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">Home</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">About</a>
+                <a href="#experience" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">Experience</a>
+                <a href="#skills" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">Skills</a>
+                <a href="#projects" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">Projects</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-primary transition-colors duration-300 font-medium dark:text-gray-300 dark:hover:text-primary">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content Area -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-bg text-white py-24 flex items-center justify-center min-h-screen relative overflow-hidden">
+            <div class="container mx-auto px-4 text-center z-10">
+                <div class="flex flex-col items-center">
+                    <!-- <img src="https://placehold.co/160x160/ffffff/000000?text=Yuvraj" alt="Yuvraj Shete Profile Photo" class="w-40 h-40 rounded-full object-cover border-4 border-white shadow-xl mb-6 transform transition-transform duration-500 hover:scale-105"> -->
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-4">Hello, I'm <span class="block mt-2">Yuvraj Shete</span></h1>
+                    <p id="typing-text" class="text-xl md:text-2xl font-medium min-h-[30px]"></p>
+                    <div class="mt-8 space-x-4">
+                        <a href="#projects" class="inline-block bg-white text-primary px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300">View My Work</a>
+                        <a href="#contact" class="inline-block border border-white text-white px-6 py-3 rounded-full font-semibold hover:bg-white hover:text-primary transform transition-all duration-300">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 dark:bg-gray-900">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 dark:text-white">About Me</h2>
+                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">A brief introduction to my professional journey and values.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center md:space-x-12 space-y-8 md:space-y-0">
+                    <div class="md:w-1/2">
+                        <p class="text-gray-700 text-lg leading-relaxed dark:text-gray-300">
+                            I am a motivated Web Developer with hands-on experience building responsive, user-friendly websites using React.js and Django. I am skilled in both frontend and backend development with a strong focus on clean code and practical problem-solving. Currently, I am seeking entry-level roles or internships to grow and contribute to real-world tech solutions.
+                        </p>
+                        <p class="text-gray-700 text-lg leading-relaxed mt-4 dark:text-gray-300">
+                            In my recent roles, I have developed and maintained scalable web applications, integrated backend services like Supabase, and implemented API integrations to streamline workflows.
+                        </p>
+                    </div>
+                    <!-- <div class="md:w-1/2 flex justify-center">
+                        <img src="yuvii.jpeg" alt="Professional Photo" class="rounded-lg shadow-xl max-w-full h-auto">
+                    </div> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-20 px-4 bg-light-bg dark:bg-gray-800">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 dark:text-white">Experience</h2>
+                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">A look at my professional journey.</p>
+                </div>
+                <div id="experience-container" class="space-y-8">
+                    <!-- Experience cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 px-4 dark:bg-gray-900">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 dark:text-white">My Skills</h2>
+                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Technologies and tools I use to bring ideas to life.</p>
+                </div>
+                <div id="skills-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Dynamic skill cards will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 px-4 bg-light-bg dark:bg-gray-800">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 dark:text-white">Featured Projects</h2>
+                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">A showcase of my recent work and projects.</p>
+                </div>
+                <div id="projects-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Dynamic project cards will be inserted here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 px-4 dark:bg-gray-900">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 dark:text-white">Get In Touch</h2>
+                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Feel free to contact me for collaborations or opportunities.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-start md:space-x-12 space-y-8 md:space-y-0">
+                    <div class="md:w-1/2 w-full">
+                        <form id="contact-form" class="bg-white p-8 rounded-lg shadow-md dark:bg-dark-card">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2 dark:text-gray-300">Name</label>
+                                <input type="text" id="name" name="name" class="form-input w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2 dark:text-gray-300">Email</label>
+                                <input type="email" id="email" name="email" class="form-input w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="block text-gray-700 font-medium mb-2 dark:text-gray-300">Message</label>
+                                <textarea id="message" name="message" rows="4" class="form-input w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-white" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-2 rounded-md font-semibold hover:bg-secondary transition-colors duration-300">Send Message</button>
+                            <div id="form-status" class="mt-4 text-center hidden"></div>
+                        </form>
+                    </div>
+                    <div class="md:w-1/2 w-full bg-white p-8 rounded-lg shadow-md dark:bg-dark-card">
+                        <h3 class="text-2xl font-bold mb-4 dark:text-white">Contact Info</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-center space-x-3 text-gray-700 dark:text-gray-300 contact-item">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                                <a href="mailto:yuvrajshete612@gmail.com" class="hover:underline">yuvrajshete612@gmail.com</a>
+                            </li>
+                            <li class="flex items-center space-x-3 text-gray-700 dark:text-gray-300 contact-item">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                                <a href="tel:+919763852094" class="hover:underline">+91 9763852094</a>
+                            </li>
+                            <li class="flex items-center space-x-3 text-gray-700 dark:text-gray-300 contact-item">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                                <span>Nagpur, Maharashtra, India</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 flex space-x-4">
+                            <a href="https://linkedin.com/in/yuvrajshete05" target="_blank" class="text-gray-700 hover:text-primary text-2xl transition-colors duration-300 dark:text-gray-300 dark:hover:text-primary">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://github.com/yuvrajshete05" target="_blank" class="text-gray-700 hover:text-primary text-2xl transition-colors duration-300 dark:text-gray-300 dark:hover:text-primary">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6 mt-10 dark:bg-gray-900">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2024 Yuvraj Shete. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for dynamic functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Data for dynamic sections pulled from the resume
+            const portfolioData = {
+                skills: [
+                    { name: 'Python', category: 'Languages', icon: 'fa-python' },
+                    { name: 'JavaScript', category: 'Languages', icon: 'fa-js' },
+                    { name: 'C / C++', category: 'Languages', icon: 'fa-c' },
+                    { name: 'HTML', category: 'Frontend', icon: 'fa-html5' },
+                    { name: 'CSS', category: 'Frontend', icon: 'fa-css3-alt' },
+                    { name: 'React.js', category: 'Frontend', icon: 'fa-react' },
+                    { name: 'Bootstrap', category: 'Frontend', icon: 'fa-bootstrap' },
+                    { name: 'Tailwind CSS', category: 'Frontend', icon: 'fa-tailwind' },
+                    { name: 'Django', category: 'Backend & APIs', icon: 'fa-django' },
+                    { name: 'REST API', category: 'Backend & APIs', icon: 'fa-api' },
+                    { name: 'Supabase', category: 'Backend & APIs', icon: 'fa-database' },
+                    { name: 'SQL / PostgreSQL', category: 'Databases', icon: 'fa-database' },
+                    { name: 'Power BI', category: 'Tools & Platforms', icon: 'fa-chart-bar' },
+                    { name: 'Slack API', category: 'Tools & Platforms', icon: 'fa-slack' },
+                    { name: 'Git / GitHub', category: 'Tools & Platforms', icon: 'fa-git-alt' },
+                    { name: 'VS Code', category: 'Tools & Platforms', icon: 'fa-code' },
+                    { name: 'PyCharm', category: 'Tools & Platforms', icon: 'fa-file-code' },
+                    { name: 'Jupyter Notebook', category: 'Tools & Platforms', icon: 'fa-book' },
+                    { name: 'Tesseract.js', category: 'Libraries & Frameworks', icon: 'fa-text-width' }
+                ],
+                projects: [
+                    {
+                        title: 'Career Guidance System',
+                        description: 'A web-based platform that provides personalized career suggestions based on student performance. Features include student login, interest analysis, dynamic suggestions, and a responsive UI.',
+                        tech: ['Django', 'HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+                        link: '#',
+                        image: 'https://placehold.co/600x400/84cc16/ffffff?text=Career+Guidance+System',
+                    },
+                    {
+                        title: 'Interactive Study Portal',
+                        description: 'Designed for students to access materials, assignments, and track academic progress. Features include user authentication, progress tracking, and a clean responsive layout.',
+                        tech: ['Python', 'Django', 'HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+                        link: '#',
+                        image: 'https://placehold.co/600x400/22c55e/ffffff?text=Interactive+Study+Portal',
+                    }
+                ],
+                experience: [
+                    {
+                        title: 'Software Development Intern',
+                        company: 'Team DNote',
+                        date: 'July 2025 - August 2025',
+                        description: 'Developed and maintained scalable web applications using React.js and Tesseract.js, streamlining data extraction and processing workflows. Integrated Supabase for backend services and real-time database management, enabling efficient data storage and retrieval. Implemented Slack API integrations to automate notifications and enhance team collaboration.',
+                    },
+                    {
+                        title: 'Web Development Intern',
+                        company: 'Cognifyz Technologies',
+                        date: 'May 2025 - June 2025',
+                        description: 'Developed responsive web interfaces using HTML, CSS, JavaScript, and Bootstrap. Collaborated with the backend team to integrate RESTful APIs and improve site functionality. Conducted UI/UX testing and optimized pages for faster load times and better user experience.',
+                    },
+                ],
+            };
+
+            // ---- Typing Animation for Hero Section ----
+            const typingTextElement = document.getElementById('typing-text');
+            const phrases = ["Web Developer", "Software Engineer", "Problem Solver"];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                const displayText = isDeleting
+                    ? currentPhrase.substring(0, charIndex - 1)
+                    : currentPhrase.substring(0, charIndex + 1);
+
+                typingTextElement.textContent = displayText;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    setTimeout(() => isDeleting = true, 1500);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                }
+
+                const speed = isDeleting ? 50 : 150;
+                charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
+                setTimeout(type, speed);
+            }
+            type();
+            
+            // ---- Dynamic Content Rendering Functions ----
+            
+            function renderExperience() {
+                const experienceContainer = document.getElementById('experience-container');
+                experienceContainer.innerHTML = ''; // Clear existing content
+                portfolioData.experience.forEach(job => {
+                    const jobCard = document.createElement('div');
+                    jobCard.classList.add('bg-white', 'p-6', 'rounded-lg', 'shadow-md', 'hover:shadow-xl', 'transition-shadow', 'duration-300', 'dark:bg-dark-card');
+                    jobCard.innerHTML = `
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-2">
+                            <h3 class="text-xl font-bold text-primary dark:text-primary">${job.title}</h3>
+                            <span class="text-gray-500 text-sm dark:text-gray-400">${job.date}</span>
+                        </div>
+                        <p class="text-lg font-medium text-gray-800 dark:text-gray-200 mb-2">${job.company}</p>
+                        <p class="text-gray-700 leading-relaxed dark:text-gray-300">${job.description}</p>
+                    `;
+                    experienceContainer.appendChild(jobCard);
+                });
+            }
+
+            function renderSkills() {
+                const skillsContainer = document.getElementById('skills-container');
+                skillsContainer.innerHTML = '';
+                
+                const categories = [...new Set(portfolioData.skills.map(skill => skill.category))];
+                
+                categories.forEach(category => {
+                    const categorySkills = portfolioData.skills.filter(skill => skill.category === category);
+                    if (categorySkills.length > 0) {
+                        const skillCategoryCard = document.createElement('div');
+                        skillCategoryCard.classList.add('bg-white', 'p-6', 'rounded-lg', 'shadow-md', 'hover:shadow-xl', 'transition-shadow', 'duration-300', 'dark:bg-dark-card');
+                        skillCategoryCard.innerHTML = `
+                            <h3 class="text-2xl font-semibold text-primary mb-4">${category}</h3>
+                            <div class="flex flex-wrap gap-4">
+                                ${categorySkills.map(skill => `
+                                    <div class="flex items-center space-x-2 text-gray-700 dark:text-gray-300">
+                                        <i class="fab ${skill.icon} text-lg text-primary"></i>
+                                        <span>${skill.name}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                        skillsContainer.appendChild(skillCategoryCard);
+                    }
+                });
+            }
+
+            function renderProjects() {
+                const projectsContainer = document.getElementById('projects-container');
+                projectsContainer.innerHTML = '';
+                
+                portfolioData.projects.forEach(project => {
+                    const projectCard = document.createElement('div');
+                    projectCard.classList.add('project-card', 'bg-white', 'p-6', 'rounded-lg', 'shadow-md', 'overflow-hidden', 'hover:shadow-xl', 'transform', 'hover:-translate-y-2', 'transition-all', 'duration-300', 'dark:bg-dark-card');
+                    projectCard.innerHTML = `
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">${project.title}</h3>
+                        <p class="text-gray-700 mb-4 dark:text-gray-300">${project.description}</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${project.tech.map(tech => `
+                                <span class="bg-primary text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">${tech}</span>
+                            `).join('')}
+                        </div>
+                        <a href="${project.link}" target="_blank" class="text-primary font-semibold hover:underline">View Project &rarr;</a>
+                    `;
+                    projectsContainer.appendChild(projectCard);
+                });
+            }
+            
+            // ---- Dark Mode Toggle Logic ----
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const body = document.body;
+
+            // Check for saved theme preference or system preference
+            const isDarkMode = localStorage.getItem('darkMode') === 'true' || window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (isDarkMode) {
+                body.classList.add('dark');
+            }
+
+            themeToggleBtn.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                localStorage.setItem('darkMode', body.classList.contains('dark'));
+            });
+
+            // ---- SPA Navigation and Active Link Highlighting ----
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.target.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80, // Offset for fixed nav
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetId = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-primary', 'font-bold');
+                            if (link.getAttribute('href').substring(1) === targetId) {
+                                link.classList.add('text-primary', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            // ---- Mobile Navigation Toggle ----
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const navLinksContainer = document.getElementById('nav-links');
+
+            mobileMenuButton.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('hidden');
+                navLinksContainer.classList.toggle('flex');
+                navLinksContainer.classList.toggle('absolute');
+                navLinksContainer.classList.toggle('bg-white');
+                navLinksContainer.classList.toggle('top-full');
+                navLinksContainer.classList.toggle('w-full');
+                navLinksContainer.classList.toggle('left-0');
+                navLinksContainer.classList.toggle('py-4');
+                navLinksContainer.classList.toggle('shadow-lg');
+            });
+            
+            // Close mobile menu on link click
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!navLinksContainer.classList.contains('hidden')) {
+                        navLinksContainer.classList.add('hidden');
+                        navLinksContainer.classList.remove('flex', 'absolute', 'bg-white', 'top-full', 'w-full', 'left-0', 'py-4', 'shadow-lg');
+                    }
+                });
+            });
+
+            // ---- Form Submission (Client-Side Only) ----
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formStatus.classList.remove('hidden');
+                formStatus.classList.add('text-center', 'font-semibold', 'p-4', 'rounded-lg');
+                formStatus.textContent = 'Thank you for your message! I will get back to you shortly.';
+                formStatus.classList.add('text-sky-600', 'bg-sky-100', 'dark:text-sky-300', 'dark:bg-sky-900');
+                contactForm.reset();
+            });
+
+            // Initial render of dynamic content
+            renderExperience();
+            renderSkills();
+            renderProjects();
+        });
+    </script>
+
+</body>
+</html>
